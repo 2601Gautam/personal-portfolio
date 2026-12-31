@@ -114,9 +114,54 @@ export async function readPage(){
  return {version:0,data:await (await fetch('/content.json')).json()}
 }
 if(!location.pathname.startsWith('/admin')){
- let current=await readPage();render(current.data)
- if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
- const update=async()=>{try{const next=await readPage();if(next.version!==current.version){current=next;render(next.data)}}catch{}}
+ // Render the static Vercel snapshot independently of the live API.
+ let current, fingerprint, busy=false, pending=false, timer, failures=0
+ const stable=data=>JSON.stringify(data,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+   ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v)
+ function show(page){
+  if(!page?.data?.settings||!Array.isArray(page.data.sections))throw Error('Invalid portfolio data')
+  const signature=stable(page.data)
+  if(signature!==fingerprint){
+   render(page.data)
+   if(!current&&location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+   fingerprint=signature
+  }
+  current=page
+ }
+ async function update(){
+  if(busy){pending=true;return}
+  busy=true
+  clearTimeout(timer)
+  try{
+   const page=await readPage()
+   if(page.offline)throw Error('Content service offline')
+   show(page)
+   failures=0
+  }catch(err){
+   console.warn('Live portfolio refresh unavailable',err)
+   const delay=[3000,8000,16000,30000,60000][failures++]
+   if(delay)timer=setTimeout(update,delay)
+  }finally{
+   busy=false
+   if(pending){pending=false;void update()}
+  }
+ }
+ async function snapshot(){
+  try{
+   const response=await fetch('/content.json')
+   if(!response.ok)throw Error('Missing portfolio snapshot')
+   const data=await response.json()
+   if(!current)show({version:-1,data})
+  }catch(err){
+   console.warn('Snapshot unavailable',err)
+   if(!current){
+    const site=document.getElementById('site')
+    if(site)site.textContent='Loading portfolio… Please refresh if this takes too long.'
+   }
+  }
+ }
+ void snapshot()
+ void update()
  window.addEventListener('focus',update)
  if('BroadcastChannel' in window)new BroadcastChannel('portfolio').onmessage=update
 }
