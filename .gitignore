@@ -1,0 +1,13 @@
+dist/
+site.tar.gz
+
+.local/
+node_modules/
+.env
+*.log
+
+.vercel/
+.env.*
+*.dpapi
+*.pem
+*.key

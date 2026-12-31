@@ -1,0 +1,123 @@
+/* Small interactive product previews */
+.example{container-type:inline-size;min-width:0}
+.demoWindow{font:14px/1.42 Arial,Helvetica,sans-serif;letter-spacing:0;color:#f0efed;background:transparent;overflow:hidden;color-scheme:dark;--rule:#ffffff18;--txt:#b1b1b2;--code:Consolas,'SFMono-Regular','Courier New',monospace;--light:color-mix(in srgb,var(--tint) 12%,transparent)}
+.demoWindow :is(button,select){display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;min-height:32px;color:var(--txt);font:inherit;border-radius:7px;background:transparent;border:0;transition:background .18s,color .18s,box-shadow .18s}
+.demoWindow button:disabled{opacity:.55;cursor:progress}
+#site .demoWindow :is(button,select):focus-visible,.demoWindow :focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+#site .demoWindow button:hover,.demoWindow button:hover{color:white;background:#ffffff12}
+.demoWindow :is(.appBar,.quick,.queryBar,.sourceHeader,.replyLine,.finance,.scale,.routeMenu,.tradeForm,.schemaLine,.logRow,.appBar span,.sourceHeader span,.schemaLine div,.logRow span){display:flex;align-items:center}
+.appBar{padding:0 0 13px;gap:12px;border-bottom:1px solid var(--rule)}
+.appBar span{gap:8px;font-weight:600;font-size:14px;letter-spacing:-.02em}
+.appBar span svg{color:var(--tint)}
+.appBar small{margin-left:auto;font:11px/1.3 var(--code);color:var(--txt)}
+.demoWindow .surface{padding:17px 0 0;position:relative;isolation:isolate}
+.demoWindow .quick{gap:4px}
+.demoWindow .quick button,.demoWindow .routeMenu button{min-height:30px;font-size:13px}
+[data-kind="Retrieval"] .quick:before{content:'Ask about';margin-right:6px;font-size:13px;color:var(--txt)}
+#site .demoWindow [aria-pressed=true],.demoWindow [aria-pressed=true]{color:var(--tint);background:#ffffff0e;box-shadow:none}
+.queryBar{border-radius:5px;background:#1c1d20;border:1px solid #38393c;gap:10px;padding:5px 6px 5px 12px;margin:11px 0}
+.queryBar>svg{flex:none;color:var(--txt)}
+.queryBar span{flex:1;letter-spacing:-.01em}
+#site .demoWindow .queryBar button,.demoWindow .queryBar button,#site .demoWindow .commit,.demoWindow .commit{color:#10151b;background:var(--tint);font-weight:600}
+.demoWindow .queryBar button{min-height:29px;width:30px;flex:none;padding:0}
+#site .demoWindow .commit:hover,#site .demoWindow .queryBar button:hover,.demoWindow :is(.commit,.queryBar button):hover{box-shadow:0 0 12px var(--light);filter:brightness(1.12)}
+.editor{border:1px solid #2e3033;border-radius:6px;background:#111214;overflow:hidden;position:relative}
+.sourceHeader{justify-content:space-between;padding:8px 13px;border-bottom:1px solid var(--rule);font:12px var(--code);color:var(--txt)}
+.sourceHeader span{gap:7px}.sourceHeader span:first-child{color:#f6f8fc}.sourceHeader svg{color:var(--tint)}
+.snippet{padding:8px 0;color:#d9e3f2;line-height:1.6;font-size:clamp(12px,2.7cqw,15px);height:calc(9.6em + 16px)}
+.snippet>div{display:flex;align-items:center;height:1.6em}
+.snippet em{width:39px;text-align:right;margin-right:19px;font:normal .92em var(--code);color:#939292;user-select:none}
+.snippet code{font:1em/1.6 var(--code);white-space:pre}
+.snippet b{font-weight:500;color:#ded5c2}.snippet i{font-style:normal;color:#ecb978}
+.snippet .match{background:linear-gradient(90deg,#ffbe6028,#ffbe6005);box-shadow:inset 2px 0 var(--tint);animation:markSource .6s ease-out backwards}
+.snippet .match+.match{animation-delay:.085s}
+.snippet .match em{color:var(--tint)}
+.demoWindow.busy .snippet{opacity:.32}
+.demoWindow.busy .editor:after{content:'';position:absolute;left:0;right:0;height:38px;top:0;border-bottom:1px solid var(--tint);background:linear-gradient(transparent,var(--light));animation:sourceScan .95s linear infinite}
+.demoWindow.busy .queryBar span:after{content:'';display:inline-block;width:2px;height:1em;background:var(--tint);vertical-align:-2px;margin-left:2px}
+@keyframes markSource{from{background-position:100% 0;opacity:.35}}
+@keyframes sourceScan{from{transform:translateY(-10%)}to{transform:translateY(500%)}}
+.demoWindow .replyLine{margin-top:12px;min-height:38px;gap:9px;font-size:13px;line-height:1.45;color:#cbcbcb;align-items:flex-start}
+.replyLine svg{flex:none;color:var(--tint);margin-top:1px}
+.demoWindow .replyLine[data-tone=error],.demoWindow .replyLine[data-tone=error] svg{color:#ffab9e}
+.demoWindow .replyLine[data-tone=busy]{color:var(--tint)}
+.finance{justify-content:space-between;gap:12px}
+.finance small{display:block;color:var(--txt);font-size:13px}
+.finance strong{display:block;font-weight:500;font-size:clamp(25px,6cqw,38px);letter-spacing:-.04em;line-height:1.25;font-variant-numeric:tabular-nums}
+.demoWindow .finance button{padding:0 9px;font:12px var(--code)}
+.delta{font:13px var(--code);color:var(--tint);margin-top:6px}.delta.loss{color:#f99688}
+.pricePlot{margin-top:8px;position:relative;touch-action:pan-y pinch-zoom;cursor:crosshair}
+.pricePlot svg{display:block;width:100%;height:clamp(110px,26cqw,177px);overflow:hidden}
+
+.scale{justify-content:space-between;padding:0 3px;font:11px var(--code);color:#9c9c9d}
+.routeMenu{gap:5px;margin-top:14px;border-top:1px solid var(--rule);padding-top:11px}
+.routeMenu>span{margin-right:5px;color:var(--txt);font-size:13px}
+.demoWindow .tradeForm{gap:10px;align-items:flex-end}
+.tradeForm label{display:grid;gap:5px;margin:0;color:var(--txt);font-size:12px;flex:1;min-width:0}
+.demoWindow .tradeForm select{display:block;border:1px solid #424345;background:#1c1e21;color:#fff;font:14px var(--code);height:37px;width:100%;padding:0 8px;cursor:pointer}
+.demoWindow .tradeForm .commit{height:37px;padding-inline:14px}
+.schemaLine{padding:22px 0}
+.schemaLine div{gap:7px;justify-content:center;white-space:nowrap;padding:7px 10px;border:1px solid #37383b;border-radius:7px;background:#17181a;color:var(--tint);font:13px var(--code)}
+.schemaLine .checked{font:13px Arial}
+.schemaLine[data-state=ok] .checked{background:none;border-color:#484845;color:var(--tint)}
+.schemaLine[data-state=error] .checked{border-color:#ff9989a1;color:#ff9989;background:#ff998917}
+.schemaLine i{height:2px;flex:1;background:#3a3c3d;position:relative}
+.schemaLine i:nth-last-child(2){transform:rotate(180deg)}
+.schemaLine[data-state=busy] i:after{content:'';position:absolute;left:0;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--tint);box-shadow:0 0 10px var(--tint);animation:checkKey .7s ease both}
+@keyframes checkKey{0%{left:0;opacity:0}25%,80%{opacity:1}100%{left:97%;opacity:0}}
+.transactions{border:1px solid #373839;border-radius:9px;overflow:hidden;background:#111214}
+.logRow{min-height:34px;padding:0 13px;gap:5px;font:13px var(--code);color:#d7d6d5}
+.logRow span{flex:1;gap:5px}.logRow span:last-child{justify-content:end}
+.logRow:not(.logLabels) span:last-child{color:#e3e2de;font:12px Arial}.logRow:not(.logLabels) span:first-child{color:#a7a7a7}
+.logLabels{position:relative;z-index:1;color:var(--txt);background:#202023;font:12px Arial}
+.logRows .logRow+.logRow{border-top:1px solid var(--rule)}
+@container(min-width:640px){
+ .demoWindow .surface{padding:20px 0 0}
+ .appBar{padding:0 0 14px}.appBar span{font-size:17px}
+ .demoWindow .replyLine,.demoWindow .queryBar span,.demoWindow .quick button,.demoWindow .routeMenu button,.demoWindow .logRow{font-size:16px}
+ .demoWindow .replyLine{min-height:45px}.demoWindow .replyLine svg{margin-top:3px}
+ .snippet{font-size:17px}.logRow{min-height:42px}
+}
+@container(max-width:420px){
+ .demoWindow .surface{padding:12px 0 0}
+ .appBar{gap:10px;padding:0 0 11px}.appBar span{font-size:13px}.appBar small{font-size:10px}
+ .demoWindow .quick button,.demoWindow .routeMenu button{font-size:12px;padding:0 8px}
+ .finance{gap:4px}.demoWindow .finance button{font-size:12px;padding:0 6px}
+ .queryBar{padding:5px 6px 5px 9px;gap:6px;margin:9px 0;font-size:13px;min-height:49px}
+ [data-kind=Retrieval] .quick:before{font-size:12px;margin-right:1px}
+ .snippet em{width:25px;margin-right:10px}
+ .snippet{font-size:clamp(10px,3.8cqw,13px)}
+ .logRow{padding-inline:9px;font-size:12px}.logRow span{gap:3px}
+ .tradeForm{gap:6px}.demoWindow .tradeForm .commit{font-size:13px;padding-inline:9px}
+ .schemaLine{padding:16px 0}.schemaLine div,.schemaLine .checked{font-size:12px;gap:4px;padding:8px 6px}
+ .demoWindow .replyLine{font-size:13px;margin-top:10px;min-height:55px}
+}
+@container(max-width:330px){
+ .demoWindow .appBar{gap:6px}.appBar small{font-size:10px}
+ .tradeForm .commit svg,.schemaLine .checked svg{display:none}
+ .demoWindow .tradeForm select{font-size:13px;padding-inline:5px}
+ .demoWindow .quick,.demoWindow .routeMenu{gap:2px}
+ .demoWindow .quick button,.demoWindow .routeMenu button{padding-inline:6px}
+ .logRow span:last-child{min-width:54px}
+}
+@container(max-width:270px){.appBar small{display:none}.appBar{justify-content:space-between}.queryBar>svg,.routeMenu>span,[data-kind=Retrieval] .quick:before{display:none}.demoWindow .logRow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.demoWindow *,.demoWindow *:after{animation:none!important;transition:none!important}}
+
+
+#site .technical{max-width:620px;margin:0 auto 24px}
+
+@media(prefers-reduced-motion:no-preference){
+ #site .motionStack .story{transform:translateY(var(--rise,0))}
+ #site .motionStack .visual{clip-path:inset(-6px var(--unmask,0%) -6px -6px)}
+ #site .motionStack .visual:is(:hover,:focus-within){clip-path:none}
+ .demoWindow .scrub circle:first-of-type{animation:tradePoint 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+ .demoWindow .logRow:not(.logLabels){transition:background-color .2s}
+ .demoWindow .logRow:not(.logLabels):hover{background:#ffffff09}
+ .demoWindow .quick button,.demoWindow .routeMenu button{transition:transform .22s,background .22s,color .22s}
+ .demoWindow .quick button:hover,.demoWindow .routeMenu button:hover{transform:translateY(-2px)}
+ .demoWindow .quick button:active,.demoWindow .routeMenu button:active{transform:scale(.96)}
+ .schemaLine[data-state=busy] .checked{animation:checkBeat .75s ease-in-out}
+ @keyframes checkBeat{50%{background:var(--light);border-color:var(--tint)}}
+ @keyframes tradePoint{from{transform:scale(.68);opacity:1}to{transform:scale(1.75);opacity:0}}
+}
+@container(max-width:705px){#site .work.motionStack .visual{clip-path:none}#site .work.motionStack .story{transform:none}}

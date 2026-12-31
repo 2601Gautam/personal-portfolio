@@ -1,0 +1,88 @@
+import {esc} from './text.js'
+const guides={
+ "LeetCode":"https://leetcode.com/explore/",
+ "JGit":"https://github.com/eclipse-jgit/jgit",
+ "Amazon Web Services":"https://aws.amazon.com/getting-started/",
+ "AWS S3":"https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+ "AWS SES":"https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
+ "Server-Sent Events":"https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
+ "RAG":"https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+ "Maven":"https://maven.apache.org/guides/getting-started/",
+ "Kubernetes":"https://kubernetes.io/docs/tutorials/",
+ "Next.js":"https://nextjs.org/learn",
+ "MySQL":"https://dev.mysql.com/doc/refman/8.4/en/tutorial.html",
+ "Tailwind CSS":"https://tailwindcss.com/docs",
+ "Vue":"https://vuejs.org/guide/introduction.html",
+ "Angular":"https://angular.dev/tutorials",
+ "Go":"https://go.dev/learn/",
+ "Rust":"https://doc.rust-lang.org/book/",
+ "Kotlin":"https://kotlinlang.org/docs/getting-started.html",
+ "Java": "https://dev.java/learn/",
+ "C++": "https://learn.microsoft.com/en-us/cpp/cpp/",
+ "JavaScript": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+ "SQL": "https://www.postgresql.org/docs/current/tutorial-sql.html",
+ "Spring Boot": "https://spring.io/guides/gs/spring-boot",
+ "Node.js": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+ "Express": "https://expressjs.com/en/starter/hello-world.html",
+ "React": "https://react.dev/learn",
+ "LangGraph": "https://docs.langchain.com/oss/python/langgraph/overview",
+ "Spring AI": "https://docs.spring.io/spring-ai/reference/",
+ "PostgreSQL": "https://www.postgresql.org/docs/current/tutorial.html",
+ "Redis": "https://redis.io/docs/latest/develop/get-started/",
+ "MongoDB": "https://www.mongodb.com/docs/manual/tutorial/getting-started/",
+ "AWS": "https://aws.amazon.com/getting-started/",
+ "Docker": "https://docs.docker.com/get-started/",
+ "Kafka": "https://kafka.apache.org/quickstart",
+ "AWS SQS": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+ "pgvector": "https://github.com/pgvector/pgvector#readme",
+ "ER modeling": "https://www.ibm.com/think/topics/entity-relationship-diagram",
+ "BCNF": "https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form",
+ "Postgres": "https://www.postgresql.org/docs/current/tutorial.html",
+ "Express.js": "https://expressjs.com/en/starter/hello-world.html",
+ "React.js": "https://react.dev/learn",
+ "NodeJS": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+ "Apache Kafka": "https://kafka.apache.org/quickstart",
+ "Amazon SQS": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+ "SQS": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+ "Boyce-Codd normal form": "https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form",
+ "Boyce–Codd normal form": "https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form",
+ "GitHub": "https://docs.github.com/en/get-started",
+ "Git": "https://git-scm.com/book/en/v2",
+ "Python": "https://docs.python.org/3/tutorial/",
+ "TypeScript": "https://www.typescriptlang.org/docs/",
+ "HTML": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+ "CSS": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+ "LangChain": "https://docs.langchain.com/oss/python/langchain/overview",
+ "Amazon S3": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+ "Amazon SES": "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
+ "IAM": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+ "Lua": "https://www.lua.org/manual/5.4/",
+ "JUnit": "https://junit.org/junit5/docs/current/user-guide/",
+ "Mockito": "https://site.mockito.org/",
+ "JWT": "https://jwt.io/introduction",
+ "OAuth 2.0": "https://oauth.net/2/",
+ "SSE": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
+ "Postman": "https://learning.postman.com/docs/getting-started/overview/",
+ "Vercel": "https://vercel.com/docs",
+ "Swagger": "https://swagger.io/docs/",
+ "Bucket4j": "https://bucket4j.com/",
+ "Groq": "https://console.groq.com/docs/quickstart",
+ "JigsawStack": "https://jigsawstack.com/docs",
+ "Render": "https://render.com/docs",
+ "Spring": "https://spring.io/guides",
+ "C": "https://en.cppreference.com/w/c.html",
+ "S3": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+ "SES": "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+}
+const lookup=new Map(Object.entries(guides).map(([key,url])=>[key.toLowerCase(),url]))
+export const docsFor=name=>lookup.get(name.trim().toLowerCase())
+const names=Object.keys(guides).filter(k=>k!=='Go').sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.+]/g,'\\$&'))
+const terms=new RegExp('(?<![a-z0-9_/@])('+names.join('|')+')(?![a-z0-9_+/])','gi')
+export function learn(name){
+ const url=docsFor(name)
+ return url?`<a class="learn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Learn ${esc(name)} (new tab)">${esc(name)}</a>`:esc(name)
+}
+export function withDocs(value){
+ return String(value??'').split(terms).map((s,i)=>i%2&&(!/^(c|render|spring|express|react|iam|git)$/i.test(s)||Object.hasOwn(guides,s))?learn(s):esc(s)).join('')
+}
+

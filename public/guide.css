@@ -1,0 +1,32 @@
+
+.guide{position:fixed;bottom:18px;right:20px;z-index:24;color:#f5f6f9;font:15px/1.4 Arial,sans-serif}
+.guide .launch{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid #42495c;background:linear-gradient(140deg,#2b3342,#10131b);color:var(--accent);box-shadow:0 8px 28px #0005;transition:transform .2s;margin-left:auto}
+.guide .launch:hover{transform:translateY(-3px)}.guide svg{width:38px;color:var(--accent)}
+.guide section{position:absolute;right:0;bottom:64px;display:flex;flex-direction:column;background:#131416;border:1px solid #3b3c3f;border-radius:20px;width:min(408px,calc(100vw - 30px));max-height:min(590px,calc(100dvh - 102px));box-shadow:0 15px 65px #0008;padding:14px;gap:13px}
+.guideHead,.guide form,.chips{display:flex;gap:7px;align-items:center}.guideHead div{flex:1}.guideHead small{display:block;color:#acb7c6}.guideHead button{font-size:23px;width:28px}
+.guide .log{overflow:auto;flex:1;min-height:64px;overscroll-behavior:contain;scrollbar-width:thin}
+.log>div{background:#1e2023;border-radius:11px;padding:11px 13px;margin:7px 0;white-space:pre-line;overflow-wrap:anywhere;font-size:14px;line-height:1.55}
+.log .ask{margin-left:auto;max-width:84%;width:fit-content;background:#382e23;color:#ffe0b1}
+.chips{flex-wrap:wrap}.chips button{padding:6px 9px;border:1px solid #414247;border-radius:20px;font-size:12px}
+.guide button:hover,.guide .go{color:var(--accent)}.guide .go{margin-top:9px;display:block}
+.guide form{background:#0d0e10;border:1px solid #414247;border-radius:12px;padding:6px 6px 6px 10px}
+.guide form input{flex:1;min-width:0;border:none;background:transparent;color:white;font-size:16px;padding:5px}
+.guide form button{border-radius:9px;width:33px;height:33px;background:var(--accent);color:#10141b;font-size:22px}
+.guide .dismiss{color:#b4bbc9;font-size:12px;margin:0}
+@media(max-width:600px){.guide{right:12px;bottom:12px}.guide .launch{width:45px;height:45px}.guide section{bottom:55px}}
+.guide .answerLinks{display:flex;gap:2px 14px;flex-wrap:wrap}
+.guide .answerLinks a:hover,.guide .answerLinks button:hover{text-decoration:underline;text-underline-offset:3px}
+.guide .writing .answerText:after{content:'';display:inline-block;height:.92em;width:1px;margin-left:2px;background:var(--accent);animation:caret .7s infinite}
+.guide .log>div:first-child{margin-top:0}
+.guide .guideHead b{font-size:16px}
+.guide .chips button{line-height:1.28}
+.guide .chips button:hover{border-color:var(--accent)}
+.guide .guideHead button{font-family:Arial,sans-serif}
+.guide form:focus-within{border-color:var(--accent)}
+.guide form input:focus{outline:0}
+.guide form button:hover{background:#fff;color:#141414}
+.guide :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-height:530px){.guide .chips,.guide .dismiss{display:none}.guide section{padding:10px;gap:7px;max-height:calc(100dvh - 81px)}}
+.guide .log{color-scheme:dark;scrollbar-color:#505055 transparent;padding-right:4px}
+.guide label:not([hidden]){display:flex;align-items:center;gap:6px;line-height:1.25;color:#c6c7cc}
+.guide label input{accent-color:var(--accent)}

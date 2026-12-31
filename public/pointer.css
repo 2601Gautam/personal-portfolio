@@ -1,0 +1,14 @@
+@media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none){
+ .customCursor,.customCursor :is(#site,.guide,dialog,button,a,summary,[role=button],[role=option],[data-pick],.botScene canvas){cursor:var(--arrow)}
+ .customCursor :is(input,textarea,[contenteditable=true]){cursor:text}
+ .customCursor .botScene canvas:active{cursor:grabbing}
+ .customCursor button:disabled{cursor:default}
+}
+.cursorChooser{position:fixed;z-index:45;bottom:18px;left:18px;padding:14px;width:min(375px,calc(100vw - 36px));font:14px/1.4 Arial,sans-serif;background:#17181c;color:#fff;border:1px solid #444;border-radius:14px;box-shadow:0 12px 40px #0009}
+.cursorChooser>div{display:flex;align-items:center;gap:6px}
+.cursorChooser>div+div{margin-top:12px}
+.cursorChooser span{font-size:12px;color:#b3b3b5}
+.cursorChooser button[data-close]{margin-left:auto;color:var(--accent);padding:5px}
+.cursorChooser button[data-design]{display:grid;justify-items:center;gap:6px;padding:10px 2px;width:20%;border-radius:7px;font-size:12px}
+.cursorChooser button[aria-pressed=true]{background:#ffffff16;color:var(--accent)}
+.cursorChooser button:focus-visible{outline:1px solid var(--accent)}

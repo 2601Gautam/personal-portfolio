@@ -1,0 +1,12 @@
+{
+  "name": "gautam-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-projects.mjs && node scripts/cloud-test.mjs"
+  }
+}

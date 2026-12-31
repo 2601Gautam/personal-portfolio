@@ -1,0 +1,208 @@
+{
+  "settings": {
+    "pageTitle": "Gautam — Backend Engineer",
+    "logo": "Gautam",
+    "resumeLabel": "Résumé",
+    "resume": "/Gautam_Modi_Resume.pdf",
+    "accent": "#ffc578",
+    "paper": "#0c0e12",
+    "ink": "#f4f6f8",
+    "font": "Sans",
+    "cursor": "Ink",
+    "footer": "© Gautam",
+    "back": "Back to top",
+    "menu": "Menu",
+
+    "guide": "On",
+    "guideTitle": "Portfolio guide",
+    "welcome": "Hello! I’m Gautam’s portfolio guide. Want the 30-second intro, a project deep dive, or a question to ask him in an interview?",
+    "answers": "",
+    "edition": "7"
+  },
+  "sections": [
+    {
+      "id": "home",
+      "type": "hero",
+      "nav": "Home",
+      "title": "Gautam",
+      "role": "Backend Engineer",
+      "text": "I’m an ICT student at DA-IICT building developer tools and distributed systems.",
+      "primary": "Explore work",
+      "target": "#work",
+      "secondary": "Contact me",
+      "link": "#contact",
+      "metal": "#ffb844",
+
+      "position": "Right",
+      "image": "",
+      "alt": "",
+      "period": true,
+      "burst": "Say hi",
+      "greeting": "Hello! Welcome in.",
+      "skillList": "Java, Spring Boot, PostgreSQL, Redis, AWS, Docker, Kafka, Node.js",
+      "skillLead": "I build with",
+      "skillMotion": "Roll",
+      "fullName": "Gautam Modi"
+    },
+    {
+      "id": "work",
+      "type": "work",
+      "nav": "Projects",
+      "title": "Selected projects",
+      "more": "Engineering notes",
+      "demo": "Live demo",
+      "code": "Source code",
+      "allLabel": "GitHub",
+      "allUrl": "https://github.com/2601Gautam",
+      "layout": "Stack",
+      "items": [
+        {
+          "title": "RepoMind",
+          "text": "Search a GitHub repository in plain English and follow the answer back to its source.",
+          "tags": "Java, Spring Boot, AWS SQS, Redis, pgvector",
+          "details": "I worked with a teammate on a repository search and chat platform. Combining keyword and vector search raised top-12 retrieval from 67.5% to 85% across 40 test questions. We also tested what happens when an ingestion worker crashes. With renewable database leases and SQS retries, job recovery reached 100% in our simulations.",
+          "url": "https://github.com/2601Gautam/RepoMind",
+          "live": "https://repo-mind-gvsj.vercel.app",
+          "art": "Retrieval",
+          "image": "",
+          "alt": "",
+          "category": "Developer tools",
+          "example": "Illustrative demo",
+          "step1": "Connect a GitHub repository",
+          "caption1": "Select a file to see what gets indexed.",
+          "step2": "Prepare the code for search",
+          "caption2": "Four workers turn queued files into a searchable index.",
+          "step3": "Combine two ways of searching",
+          "caption3": "Rank keyword matches alongside matches by meaning.",
+          "step4": "Trace an answer back to code",
+          "caption4": "A question leads to the relevant lines in the repository.",
+          "step5": "Top-12 retrieval",
+          "caption5": "Compare search results across 40 test questions.",
+          "guideNotes": "search, retrieval, rrf, rag, vector, semantic, relevant, how accurate, accuracy, hybrid, 85, ranking, rank, keyword, pgvector | Try searching for “expired login.” The code might say token.expired() and never mention login. RepoMind ranks exact matches alongside matches by meaning, then uses Reciprocal Rank Fusion to merge the lists. Across 40 test questions, top-12 retrieval rose from 67.5% to 85%. \ncrash, crashes, worker, stale, reliability, failure, fault, recovery, lease, sqs, queue, ingestion, retry, retries, dlq, distributed, resilience, 100 | What if a worker dies halfway through indexing? Four workers take jobs from Amazon SQS. Renewable PostgreSQL leases determine who may write the result. If a worker disappears, a retry can pick up its job. A late worker can’t overwrite the new result. Recovery went from 67% to 100% in simulated crash tests.\ncache, caching, redis, performance, latency, fast, speed, 95, lua, chat memory, p95, bottleneck | Two benchmarks tell the story. Redis cut PostgreSQL queries by 95% on repeated reads. Updating chat memory with an atomic Lua script reduced p95 write latency by about 56%. Those figures describe the specific workloads tested.\nsync, github compare, update, changes, incremental, commits, reindex, new code | When one file changes, why index the whole repo? RepoMind tracks the commit SHA and asks GitHub’s Compare API which files changed. It reindexes those files asynchronously. Transactional updates preserve the previous index if a sync fails.\nembedding, embeddings, throttling, backoff, shared pacing, rejected, 29 | Four workers can hit the same API limit together. With shared request pacing, exponential backoff and jitter, the embedding pipeline saw 29% fewer rejected requests in four-worker tests.\nsecurity, secure, secured, securing, jwt, oauth, bucket4j, authentication, authorize, rate limit, protect | RepoMind’s APIs use JWT and OAuth 2.0 for authentication and Bucket4j for rate limiting. Archive access uses AWS IAM and S3 links that expire after 15 minutes.\naws, s3, ses, iam, archive, storage, email notification | An archive starts in S3. SQS queues the indexing work, IAM controls access and SES sends a completion notice. Temporary download links expire after 15 minutes.\nspring ai, llm, streaming, sse, clients, spring boot, endpoints, apis | RepoMind exposes 15+ REST APIs. Five specialized LLM clients support tasks including repository chat, debugging and interview prep. Server-Sent Events let the visitor read an answer as it arrives.\nrole, team, alone, teammate, team size, contribution, contributed, collaboration, his part, his role | Gautam worked with one teammate and used AI tools. The project covers search, indexing, recovery and chat. His portfolio doesn’t assign every component to a specific teammate, so ask him about the division of work.",
+          "guidePrompts": "How does search work? | What if a worker crashes? | Show the benchmarks | How does sync work? | How is it secured? | How does streaming work? | What was his role?"
+        },
+        {
+          "title": "InsightStox",
+          "text": "A portfolio tracker that routes questions to the right combination of market data, news and risk analysis.",
+          "tags": "LangGraph, React, Node.js, PostgreSQL",
+          "details": "I built a LangGraph agent that routes questions to market news, portfolio analysis or risk assessment tools. Separate conversation histories keep the context of each thread intact.",
+          "url": "https://github.com/2601Gautam/InsightStox---Portfolio-analyzer-tracker-and-console",
+          "live": "",
+          "art": "Routing",
+          "image": "",
+          "alt": "",
+          "category": "Financial software",
+          "example": "Illustrative demo",
+          "step1": "Start with a portfolio",
+          "caption1": "Select a company to inspect its share of the portfolio.",
+          "step2": "Choose the right tool",
+          "caption2": "Select a question and watch LangGraph route it.",
+          "step3": "Check the exposure",
+          "caption3": "Compare the largest holding with the rest of the portfolio.",
+          "step4": "Keep each conversation separate",
+          "caption4": "Select a chat to see its own history.",
+          "step5": "Route a question",
+          "caption5": "Choose a question to reveal which tool answers it.",
+          "guideNotes": "langgraph, route, routing, agent, ai, risk, tools, news, model, llm, 120b | “Am I overexposed to one company?” and “What changed in the news?” need different evidence. Gautam built a LangGraph agent that routes each question to a portfolio, risk or news tool. It uses two language models, 120B and 8B, with conditional routing.\ndata sources, apis, api, yahoo, finance, jigsawstack, market data, postgres, database | InsightStox connects Yahoo Finance and JigsawStack APIs with PostgreSQL. The application combines portfolio data, quantitative risk assessment and news retrieval. Its interface uses React with a Node.js and Express backend.\nthread, chat, context, memory, isolation, personal, history, conversation | Imagine two chats open side by side, one about risk and one about news. InsightStox keeps their histories separate so a follow-up stays in the right conversation. It also uses profile context to tailor replies.",
+          "guidePrompts": "How does routing work? | Which data sources? | How does memory work?"
+        },
+        {
+          "title": "Invest Hub",
+          "text": "A 25-table PostgreSQL schema for keeping stock transactions and portfolio records consistent.",
+          "tags": "PostgreSQL, SQL, BCNF, ER modeling",
+          "details": "I modeled a portfolio across 25 tables, mapped the relationships and normalized the schema to Boyce–Codd normal form. Foreign keys keep transactions tied to valid records.",
+          "url": "https://github.com/2601Gautam/Invest-Hub",
+          "live": "",
+          "art": "Schema",
+          "image": "",
+          "alt": "",
+          "category": "Data engineering",
+          "example": "Illustrative demo",
+          "step1": "Map the relationships",
+          "caption1": "Select a table to see how trades connect to each record.",
+          "step2": "Record a purchase",
+          "caption2": "Each trade references a portfolio and a security by ID.",
+          "step3": "Catch inconsistent records",
+          "caption3": "An unknown security fails the foreign key check.",
+          "step4": "Keep company data in one place",
+          "caption4": "Rename a company once. Its trades keep the same ID.",
+          "step5": "Test a transaction",
+          "caption5": "Choose a security ID and see whether a trade can be saved.",
+          "guideNotes": "database, postgres, schema, bcnf, redundancy, normal form, normalization, normalize, relational, sql, tables, design | Invest Hub models financial entities and transactions in 25 PostgreSQL tables. Gautam drew the entity relationships and normalized the schema to Boyce–Codd normal form. For example, a company name can live in one place even when many trades refer to it.\nintegrity, trade, transaction, consistency, keys, invalid, foreign, constraints, missing | A trade should never point to a security that doesn’t exist. Foreign keys enforce that rule. In the sample ledger, choose S99 and try adding a trade. Then try S07 to see the successful path.",
+          "guidePrompts": "Why BCNF? | Try an invalid trade"
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "id": "skills",
+      "nav": "Skills",
+      "title": "Skills",
+      "text": "Hover to see related projects. Click a skill to learn it.",
+      "items": [
+        {
+          "title": "Languages",
+          "text": "Java, C++, JavaScript, SQL"
+        },
+        {
+          "title": "Backend",
+          "text": "Spring Boot, Node.js, Express"
+        },
+        {
+          "title": "Web & AI",
+          "text": "React, LangGraph, Spring AI"
+        },
+        {
+          "title": "Data & infrastructure",
+          "text": "PostgreSQL, Redis, MongoDB, AWS, Docker, Kafka"
+        }
+      ],
+      "guideNotes": "languages, programming languages, java, c++, javascript, coding language | His résumé lists Java, C++, C, JavaScript and SQL. To see Java at work, start with the Spring Boot services in RepoMind.\nbackend skills, backend stack, web development, frameworks, rest, node js, express, frontend | His web toolkit includes Spring Boot, Spring AI, Node.js, Express and React, along with REST APIs, JWT, OAuth 2.0, SSE and Bucket4j.\nai, machine learning, llm, langchain, artificial intelligence, genai | He works with retrieval-augmented generation, embeddings, hybrid search, tool calling and LLM evaluation. His résumé also lists LangChain and LangGraph.\ncloud, messaging, kafka, aws skills | His cloud and messaging tools include AWS S3, SQS, SES and IAM, Apache Kafka and dead-letter queues.\ndatabases, data stores, database skills | He lists PostgreSQL, pgvector, MongoDB and Redis. PostgreSQL appears in the repository search platform and both finance projects.\ntesting, mockito, junit, git, postman, docker, testing tools, devops, deployment | His engineering tools include Docker, Git, GitHub, Postman, Swagger, JUnit, Mockito, Render and Vercel.\nfundamentals, operating systems, oop, networks, computer science, system design, core cs, concurrency | He lists data structures and algorithms, OOP, DBMS, operating systems and networks. His project work also covers concurrency, asynchronous processing, distributed systems and fault tolerance."
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "nav": "About",
+      "title": "Beyond the code",
+      "text": "I study Information and Communication Technology at DA-IICT. I like testing the parts of a system that are easy to take for granted. Can a job survive a worker crash? Does the right code show up in the first dozen results? These are the tests I worked on for RepoMind.",
+      "image": "",
+      "alt": "",
+      "education": "DA-IICT · B.Tech ICT · 2027",
+      "rank": "Knight",
+      "rankLabel": "LeetCode rank",
+      "rating": "1,867",
+      "ratingLabel": "Peak rating",
+      "solved": "1,100+",
+      "solvedLabel": "Problems solved",
+      "profile": "https://leetcode.com/u/Gautam_2k27/",
+      "profileLabel": "LeetCode",
+      "guideNotes": "college, education, university, degree, cpi, cgpa, gpa, marks, academics, graduation, graduate, year, daiict, da iict, btech, b tech, studying, studied, school | Gautam is pursuing a B.Tech in Information and Communication Technology at DA-IICT in Gandhinagar, Gujarat, from 2023 to 2027. His résumé lists a CPI of 8.23/10.\nclass xii, class 12, 12th, higher secondary | Gautam scored 80.30% in Class XII at Shree Ram Vidhyalaya in Palanpur.\nclass x, class 10, 10th, high school | Gautam scored 95% in Class X at Shri H. P. High School in Unava.",
+      "contestDetail": "He competed in 50+ rated contests. His résumé records a top 5.69% global standing."
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "nav": "Contact",
+      "title": "Let’s talk.",
+      "text": "Available for remote internships now and full-time engineering roles from August 2027.",
+      "email": "mg9328546@gmail.com",
+      "copy": "Copy email",
+      "copied": "Email copied",
+      "items": [
+        {
+          "title": "GitHub",
+          "url": "https://github.com/2601Gautam"
+        },
+        {
+          "title": "LinkedIn",
+          "url": "https://www.linkedin.com/in/gautam-modi-4b36b0301"
+        },
+        {
+          "title": "LeetCode",
+          "url": "https://leetcode.com/u/Gautam_2k27/"
+        }
+      ],
+      "flight": "On"
+    }
+  ]
+}
