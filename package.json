@@ -8,5 +8,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node scripts/test.mjs && node scripts/test-projects.mjs && node scripts/cloud-test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

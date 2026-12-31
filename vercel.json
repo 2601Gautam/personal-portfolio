@@ -14,7 +14,7 @@
   ],
   "functions": {
     "api/*.js": {
-      "maxDuration": 45,
+      "maxDuration": 100,
       "includeFiles": "public/content.json"
     }
   },
